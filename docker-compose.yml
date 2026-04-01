@@ -4,11 +4,11 @@ services:
   
   postgres-pl:
     image: 'postgres:latest'
-    container_name: postgres
+    container_name: postgres-pl
     build:
       context: ./postgres
     ports:
-     - '5433:5433'
+     - '5438:5432'
     environment:
      POSTGRES_USER: postgres
      POSTGRES_PASSWORD: 1234
@@ -23,7 +23,7 @@ services:
     build:
       context: ./demo02
     environment:
-      - SPRING_DATASOURCE_URL=jbdc:postgresql://postgres:5433/demo01
+      - SPRING_DATASOURCE_URL=jbdc:postgresql://postgres:5432/demo01
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=1234
     ports:
