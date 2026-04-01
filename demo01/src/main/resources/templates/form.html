@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Formulario Persona</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css">
+</head>
+<body>
+<div class="container mt-5">
+    <h2>Formulario de Persona</h2>
+    <hr>
+    
+    <form th:action="@{/crud/personas/guardar}" th:object="${persona}" method="POST">
+        
+        <input type="hidden" th:field="*{id}">
+        
+        <div class="form-group">
+            <label for="nombre">Nombre de la Persona:</label>
+            <input type="text" id="nombre" th:field="*{nombre}" class="form-control" placeholder="Ingrese el nombre" required>
+        </div>
+        
+        <button type="submit" class="btn btn-success">Guardar</button>
+        <a class="btn btn-secondary" th:href="@{/crud/personas}">Cancelar</a>
+        
+    </form>
+</div>
+</body>
+</html>

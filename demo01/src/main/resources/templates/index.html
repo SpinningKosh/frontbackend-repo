@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <meta charset="UTF-8">
+  <title>Mantenedor Persona API REST</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/css/bootstrap.min.css" integrity="sha384-ggOyR0iXCbMQv3Xipma34MD+dH/1fQ784/j6cY/iJTQUOhcWr7x9JvoRxT2MZw1T" crossorigin="anonymous">
+</head>
+<body>
+<h1>Mantenedor Personas</h1>
+<div class="mb-3">
+    <a class="btn btn-primary" th:href="@{/crud/personas/nuevo}">Agregar Nueva Persona</a>
+</div>
+<table id="example1" class="table table-bordered table-striped">
+ <thead>
+  <tr>
+   <th>NOMBRE</th>
+   <th>FUNCIONES</th>
+  </tr>
+ </thead>
+ <tbody>
+  <tr th:each="persona, iterStat : ${personas}">
+   <td th:text="${persona.nombre}"></td>
+   <td>
+    <a class="btn btn-warning" th:href="@{/crud/personas/{id}/editar(id=${persona.id})}"
+     target="_top">Editar</a>
+    <a class="btn btn-danger" th:href="@{/crud/personas/eliminar/{id}(id=${persona.id})}"
+     target="_top">Borrar</a>
+   </td>
+  </tr>
+ </tbody>
+ <tfoot>
+  <tr>
+   <th>NOMBRE</th>
+   <th>FUNCIONES</th>
+  </tr>
+ </tfoot>
+</table>
+</body>
+</html>

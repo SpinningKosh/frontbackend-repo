@@ -1,0 +1,46 @@
+version: '3'
+
+services:
+  
+  postgres-pl:
+    image: 'postgres:latest'
+    container_name: postgres
+    build:
+      context: ./postgres
+    ports:
+     - '5433:5433'
+    environment:
+     POSTGRES_USER: postgres
+     POSTGRES_PASSWORD: 1234
+     POSTGRES_DB: demo01
+    volumes:
+      - pg-data:/var/lib/postgresql/data
+
+
+  backend-pl:
+    image: uss02/demo02:latest
+    container_name: backend-pl
+    build:
+      context: ./demo02
+    environment:
+      - SPRING_DATASOURCE_URL=jbdc:postgresql://postgres:5433/demo01
+      - SPRING_DATASOURCE_USERNAME=postgres
+      - SPRING_DATASOURCE_PASSWORD=1234
+    ports:
+      - "8882:8882"
+    depends_on:
+      - postgres-pl
+
+  frontend-pl:
+    image: uss02/demo01:latest
+    container_name: frontend-pl
+    build:
+      context: ./demo01
+    ports:
+      - "9992:9992"
+    depends_on:
+    - postgres-pl
+
+volumes:
+  pg-data:
+  
