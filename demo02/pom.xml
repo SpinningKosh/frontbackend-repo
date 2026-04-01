@@ -30,7 +30,7 @@ xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/x
 
 <lombok.version>1.18.24</lombok.version>
 
-<start-class>com.example.demo.BackendApplication</start-class>
+<start-class>com.example.demo.Demo02Application</start-class>
 
 </properties>
 
