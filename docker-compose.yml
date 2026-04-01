@@ -23,7 +23,7 @@ services:
     build:
       context: ./demo02
     environment:
-      - SPRING_DATASOURCE_URL=jbdc:postgresql://postgres:5432/demo01
+      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres-pl:5432/demo01
       - SPRING_DATASOURCE_USERNAME=postgres
       - SPRING_DATASOURCE_PASSWORD=1234
     ports:
